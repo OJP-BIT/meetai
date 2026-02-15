@@ -1,0 +1,7 @@
+https://nextjs.org/docs/app/getting-started/installation
+https://nodejs.org/en/download
+https://ui.shadcn.com/docs/installation
+https://console.neon.tech/app/projects/icy-wildflower-63709576/branches/br-autumn-shadow-ah2o6c86/tables?database=neondb
+https://orm.drizzle.team/docs/get-started/neon-new
+https://www.better-auth.com/docs/installation
+https://www.better-auth.com/docs/basic-usage
