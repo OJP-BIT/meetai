@@ -5,12 +5,12 @@ import { useState } from "react";
 import { OctagonAlertIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import {FaGithub, FaGoogle} from "react-icons/fa";
 
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
-
+import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import  { Alert, AlertTitle} from "@/components/ui/alert";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -29,7 +29,7 @@ const formSchema = z.object({
 });
 
 export const SignUpView = () => {
-    const router = useRouter();
+    const router= useRouter();
     const [error, setError] = useState<string | null>(null);
     const [pending, setPending] = useState(false);
 
@@ -52,6 +52,7 @@ export const SignUpView = () => {
                 name: data.name,
                 email: data.email,
                 password: data.password,
+                callbackURL: "/",
             },
             {
                 onSuccess: () => {
@@ -67,7 +68,30 @@ export const SignUpView = () => {
     );
 
 };
+
+const onSocial = (provider: "github" | "google") => {
+        setError(null);
+        setPending(true);      
         
+        authClient.signIn.social(
+            {
+                provider: provider,
+                callbackURL: "/",
+            },
+            {
+                onSuccess: () => {
+                    setPending(false);
+
+                },
+                onError: ({ error }) => {
+                    setPending(false);
+                    setError(error.message)
+                },
+
+        },
+    );
+
+};
 
     return (
         <div className="flex flex-col gap-6">
@@ -157,8 +181,8 @@ export const SignUpView = () => {
                                     </span>
                                 </div>
                                 <div className="grid grid-cols-2 gap-4">
-                                    <Button disabled={pending} variant="outline" type="button" className="w-full">Google</Button>
-                                    <Button disabled={pending} variant="outline" type="button" className="w-full">Github</Button>
+                                    <Button disabled={pending} onClick={() => onSocial("google")} variant="outline" type="button" className="w-full"> <FaGoogle/> </Button>
+                                    <Button disabled={pending} onClick={() => onSocial("github")} variant="outline" type="button" className="w-full"> <FaGithub/> </Button>
                                 </div>
                                 <div className="text-center text-sm">
                                     Already have an account?{" "} 
